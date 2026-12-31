@@ -183,10 +183,9 @@
     } else {
       inner = intro + '<div class=row style="flex-wrap:wrap"><button class=btn data-act=bsnew>Turn on sync</button><button class="btn ghost" data-act=bsjoin>I already have a code</button></div>' + (msg ? '<p class=mut id=bs-msg style="font-size:13px;margin:10px 0 0">' + esc(msg) + '</p>' : '');
     }
-    return '<div class=card data-sync><h2>Sync across devices</h2>' + inner + (enabled || mode ? foot : '') + '</div>';
+    return '<div data-sync style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line,#D6CAB6)"><h2>Sync across devices</h2>' + inner + (enabled || mode ? foot : '') + '</div>';
   }
-  if (typeof window.syncCard === 'function') { window.syncCard = function () { return card(); }; }   // the planner's own Canva sync slot
-  else { var f0 = P.settings.fn; P.settings.fn = function () { return '<div style="margin-bottom:16px">' + card() + '</div>' + f0(); }; }
+  window.syncBlock = card;                                           // the Settings page puts this inside the "Your name" card
 
   var A = {
     bsnew: function () { if (!window.crypto || !crypto.subtle) { msg = 'Sync needs a secure (https) page.'; render(); return; } newCode = genCode(); mode = 'new'; render(); },

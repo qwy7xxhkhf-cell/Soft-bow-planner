@@ -1207,7 +1207,7 @@ grp('Start',[
   <div class=wgrid>${vis.map(card).join('')}</div>
 `}],
 ['settings','Settings','Make it yours',()=>{
-  return `<div class="grid g2 mas" style="align-items:start"><div class=card><h2>Your name</h2><input type=text data-bind=_name value="${esc(S.name)}" placeholder="e.g. Sam"></div>
+  return `<div class="grid g2 mas" style="align-items:start"><div class=card><h2>Your name</h2><input type=text data-bind=_name value="${esc(S.name)}" placeholder="e.g. Sam">${window.syncBlock?syncBlock():''}</div>
   ${prefCard()}
   ${syncCard()}</div>
   ${csvCard()}
