@@ -900,7 +900,14 @@ html body .hero .st{border:.75px solid var(--line)!important}
 @media(max-width:700px){.dirt .dot{width:40px;height:40px}.dirh h2{font-size:26px}}
 </style>
   <style id="layBg">#main>.lay{background:#f6f6ef}</style>
-  </head>
+  <style id=tweak2>
+/* Q4 / current quarter: no frame, same as the other quarters */
+.qgrid .qcard.now{border:0!important;outline:0!important;box-shadow:none!important;background:var(--bg)!important}
+/* Dashboard "Everything inside": same ▾ arrow as the menu, a bit bigger */
+.dirc .dirt i{width:auto!important;height:auto!important;border:0!important;margin:0 6px 0 0!important;font-style:normal;font-size:24px;line-height:1;color:var(--ink);transform:none!important;transition:transform .15s}
+.dirc .dirt[aria-expanded=false] i{transform:rotate(-90deg)!important}
+</style>
+</head>
  <body>
   <div id="scrim"></div>
   <div id="tabsheet"></div>
@@ -1201,7 +1208,7 @@ grp('Start',[
    return `<div class="card wd w${sz(x)} ${off?'soft':''}" style="${off?'opacity:.55;':''}${x==='week'||x==='next'?'':''}">${ctl}<div class=row><h2>${W[0]}</h2><a class=more data-go=${W[1]}>Open ›</a></div>${off?'<div class=mut>Hidden</div>':W[2]()}</div>`};
   const DESC={'Planning':'Day, week, month and year','Dream':'Vision board, goals and habits','Get it done':'Projects, to-dos, work and study','Self':'Routines, fitness and meals','Home life':'Cleaning, money and your closet','People & plans':'Trips, birthdays and books','Thinking space':'Brain dump, notes and reviews'};
   const DC=['#D5E6F7','#D6CAB6','#452829','#C9CBB8','#E9E3D6','#6F8FB5','#DCC9C4'];
-  const dc=S.ui.dcol||{};const dir=`<div class=dirh><h2><span class=ser>Everything</span> inside</h2><p>${Object.keys(P).length-1} pages, one whole life</p><div class=dirg>${GROUPS.filter(g=>g.g!=='Start').map((g,i)=>{const cl=!!dc[g.g];return `<div class="dirc ${cl?'c':''}"><button class=dirt data-act=dirtog data-g="${g.g}" aria-expanded="${!cl}"><i></i><span class=dot style="background:${DC[i%DC.length]}"></span><span class=dtx><h3>${g.g}</h3><p>${DESC[g.g]||''}</p></span></button>${cl?'':`<div class=dirb><ul>${g.pages.map(x=>`<li><a data-go="${x}">${P[x].t.replace('Weekly Reset & Review','Weekly Reset')}</a></li>`).join('')}</ul></div>`}</div>`}).join('')}</div></div>`;
+  const dc=S.ui.dcol||{};const dir=`<div class=dirh><h2><span class=ser>Everything</span> inside</h2><p>${Object.keys(P).length-1} pages, one whole life</p><div class=dirg>${GROUPS.filter(g=>g.g!=='Start').map((g,i)=>{const cl=!!dc[g.g];return `<div class="dirc ${cl?'c':''}"><button class=dirt data-act=dirtog data-g="${g.g}" aria-expanded="${!cl}"><i>▾</i><span class=dot style="background:${DC[i%DC.length]}"></span><span class=dtx><h3>${g.g}</h3><p>${DESC[g.g]||''}</p></span></button>${cl?'':`<div class=dirb><ul>${g.pages.map(x=>`<li><a data-go="${x}">${P[x].t.replace('Weekly Reset & Review','Weekly Reset')}</a></li>`).join('')}</ul></div>`}</div>`}).join('')}</div></div>`;
   const hbx=heroBox(d),hi=hbx.indexOf('<div class=stats>'),htop=hi>0?hbx.slice(0,hi)+'</div>':hbx,hst=hi>0?'<div class=hero style="padding:0;margin:0 0 22px">'+hbx.slice(hi,hbx.length-6)+'</div>':'';return htop+dir+hst+`<div class=row style="margin:0 0 14px;flex-wrap:wrap"><h2 style="margin:0;flex:1;font-size:26px"><span class=ser>Your</span> widgets</h2><button class="btn sm ${ed?'':'ghost'}" data-act=wedit>${ed?'Done':'Customise widgets'}</button></div>
   ${ed?`<div class=lay><b>Layouts</b>${LAYS.map(l=>`<button class="btn sm ghost" data-act=wlay data-l="${l[0]}" title="${l[2]}">${l[1]}</button>`).join('')}<span class=mut style="font-size:12px;flex-basis:100%">Pick a layout, then fine-tune: ← → change the order, − + change the width (1/4, 1/3, 1/2, 2/3, full), Hide removes a widget.</span></div>`:''}
   <div class=wgrid>${vis.map(card).join('')}</div>
@@ -1419,7 +1426,7 @@ const ST={
  closet:()=>{const w=wkDays();return[[(S.t.closet||[]).length,'pieces in closet'],[w.filter(d=>V('fit:'+d)).length+'/7','outfits planned'],[L_('wishcl').filter(x=>!x.d).length,'on the wishlist'],[(S.t.closet||[]).filter(r=>r[1]==='Shoes').length,'pairs of shoes']]},
  birthdays:()=>{const n=nextBd();return[[n[0]?(n[0].days?n[0].days+' days':'Today'):'–',n[0]?'until '+n[0].name:'next birthday'],[bdays().length,'dates saved'],[n.filter(b=>b.days<=30).length,'in next 30 days'],[(S.t.bday||[]).filter(r=>r[2]).length,'gift ideas']]},
  travel:()=>{const t=nextTrip();return[[t?dd_(t[1])+' days':'–',t?'until '+t[0]:'next trip'],[(S.t.trip||[]).length,'trips'],[(S.t.trip||[]).filter(r=>r[3]==='Booked').length,'booked'],[dn_('pack')+'/'+L_('pack').length,'packed']]},
- reading:()=>{const b=S.t.books||[];return[[b.filter(r=>r[2]==='Reading').length,'reading now'],[b.filter(r=>r[2]==='Finished').length,'finished'],[b.filter(r=>r[2]==='Want to read').length,'on the shelf'],[L_('watch').length+L_('listen').length+L_('try').length,'on your lists']]},
+
  braindump:()=>[[(V('braindump').match(/\S+/g)||[]).length,'words'],[V('braindump').split('\n').filter(x=>x.trim()).length,'lines'],[S.notes.length,'notes'],[L_('todo').filter(x=>!x.d).length,'open to-dos']],
  notes:()=>[[S.notes.length,'notes'],[S.notes.filter((_,i)=>V('note:'+i+':b')).length,'with text'],[S.notes.reduce((a,_,i)=>a+((V('note:'+i+':b').match(/\S+/g)||[]).length),0),'words'],[(V('braindump').match(/\S+/g)||[]).length,'words in brain dump']],
  reset:()=>{const w=monday(S.ui.day);const c=[...Array(6)].filter((_,i)=>V(`rs:${w}:${i}`)).length;return[[c+'/6','reset steps done'],[['win','hard','learn','next'].filter(k=>V(`rv:${w}:${k}`)).length+'/4','reflections'],[L_('todo').filter(t=>!t.d&&t.date&&t.date<today()).length,'rolled over'],[V('mr:'+S.ui.m)?'✓':'–','month review']]}
